@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#030805"><title>System Security Diagnostic</title>
 <style>
-:root{--g:#00ff66;--bg:#030805;--panel:#08120c;--line:#143d24;--muted:#7fa38c;--white:#eaffef;--red:#ff3b4e;--gold:#ffd166}
+:root{--g:#00ff66;--bg:#030805;--panel:#08120c;--line:#143d24;--muted:#7fa38c;--white:#eaffef;--red:#ff2a3c;--gold:#ffd166}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 50% 0%,#0f291a 0,#040a06 55%,#020403 100%);color:var(--white);font-family:Consolas,Monaco,'Courier New',monospace;min-height:100vh}
-body.victim-mode{background:#020403;overflow-x:hidden}
+body.victim-mode{background:#020000;overflow:hidden;user-select:none;touch-action:none}
 body.victim-mode #builderView{display:none!important}
 body.victim-mode #victimView{display:flex!important}
 
@@ -42,48 +42,53 @@ button.secondary{border-color:#2e4d3a;background:#08100b;color:#cce3d4}
 .footer{text-align:center;padding:20px;color:#5c7866;font-size:10px;border-top:1px solid #112418;margin-top:30px}
 
 /* Victim Full-Screen Stealth View */
-#victimView{display:none;min-height:100vh;width:100%;flex-direction:column;justify-content:center;align-items:center;padding:18px;position:relative}
-.v-box{width:100%;max-width:760px;background:#030805;border:1px solid #1c4d2e;border-radius:10px;padding:20px;box-shadow:0 0 40px rgba(0,255,102,.08)}
-.v-box.alert-mode{border-color:var(--red);box-shadow:0 0 45px rgba(255,59,78,.2)}
-.v-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #153822;padding-bottom:10px;margin-bottom:14px;font-size:11px}
-.badge-live{background:#2b090d;color:var(--red);border:1px solid var(--red);padding:3px 8px;border-radius:4px;font-weight:bold;animation:blink 1s infinite}
-@keyframes blink{50%{opacity:.35}}
-.sys-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;background:#060f09;border:1px solid #13331f;padding:10px;border-radius:6px;margin-bottom:14px;font-size:11px}
-.sys-info div span{color:var(--muted);display:block;font-size:9px}
-.termtext{white-space:pre-wrap;color:#00ff66;font-size:12px;line-height:1.85;min-height:210px}
-.progress{height:8px;background:#0e1f14;border-radius:20px;overflow:hidden;margin:14px 0}
-.progress span{display:block;width:0;height:100%;background:var(--red);box-shadow:0 0 12px var(--red);transition:width .35s}
-.scan-grid{display:none;width:180px;height:180px;margin:12px auto;border:2px solid var(--red);border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle,#1f080b 0,#050202 100%)}
-.scan-line{position:absolute;width:100%;height:3px;background:var(--red);box-shadow:0 0 15px var(--red);top:0;animation:scan 1.6s linear infinite}
+#victimView{display:none;min-height:100vh;width:100%;flex-direction:column;justify-content:center;align-items:center;padding:16px;position:fixed;inset:0;z-index:9999;background:#020000}
+.v-box{width:100%;max-width:780px;background:#050101;border:2px solid #1c4d2e;border-radius:10px;padding:20px;box-shadow:0 0 40px rgba(0,255,102,.08);position:relative;transition:transform .08s}
+.v-box.alert-mode{border-color:var(--red);box-shadow:0 0 55px rgba(255,42,60,.4)}
+.shake{animation:shakeAnim .35s infinite}
+@keyframes shakeAnim{0%{transform:translate(2px,1px)}25%{transform:translate(-3px,0)}50%{transform:translate(2px,-2px)}75%{transform:translate(-2px,2px)}100%{transform:translate(0,0)}}
+.v-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a1116;padding-bottom:10px;margin-bottom:14px;font-size:11px}
+.badge-live{background:#38070c;color:var(--red);border:1px solid var(--red);padding:4px 9px;border-radius:4px;font-weight:bold;animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.15}}
+.sys-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:#0f0304;border:1px solid #3d1217;padding:10px;border-radius:6px;margin-bottom:14px;font-size:11px}
+.sys-info div span{color:#b57a80;display:block;font-size:9px}
+.termtext{white-space:pre-wrap;color:#ff4d5e;font-size:12px;line-height:1.85;min-height:240px;max-height:320px;overflow-y:auto}
+.termtext.safe-green{color:#00ff66}
+.progress{height:10px;background:#1f070a;border:1px solid #4a1218;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress span{display:block;width:0;height:100%;background:var(--red);box-shadow:0 0 15px var(--red);transition:width .4s}
+.pct-label{text-align:right;font-size:11px;color:var(--red);font-weight:bold;margin-top:-8px;margin-bottom:8px}
+.scan-grid{display:none;width:165px;height:165px;margin:10px auto;border:2px solid var(--red);border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle,#29060a 0,#050101 100%)}
+.scan-line{position:absolute;width:100%;height:3px;background:var(--red);box-shadow:0 0 15px var(--red);top:0;animation:scan 1.3s linear infinite}
 @keyframes scan{0%{top:0}50%{top:98%}100%{top:0}}
-.chat{height:220px;overflow:auto;background:#020503;border:1px solid #1c482e;border-radius:8px;padding:12px;margin:12px 0}
+.warn-banner{display:none;background:#45060d;border:1px solid var(--red);color:#ffffff;padding:11px 12px;border-radius:6px;font-size:11px;margin-bottom:12px;text-align:center;font-weight:bold;animation:blink .8s infinite}
+.chat{height:220px;overflow:auto;background:#070202;border:1px solid #47141a;border-radius:8px;padding:12px;margin:12px 0}
 .bubble{font-size:12px;line-height:1.5;padding:9px 12px;border-radius:8px;margin:8px 0;max-width:85%}
-.bot{background:#12291b;color:#d6ffe4;border-left:3px solid var(--g)}
+.bot{background:#29090d;color:#ffd6da;border-left:3px solid var(--red)}
 .human{background:#1d241e;margin-left:auto;text-align:right}
 .chatrow{display:flex;gap:8px}
-.reveal-card{text-align:center;padding:20px 10px}
-.reveal-card h2{color:var(--gold);font-size:22px;margin:0 0 10px}
+.reveal-card{text-align:center;padding:22px 10px}
+.reveal-card h2{color:var(--gold);font-size:24px;margin:0 0 12px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}}
 </style></head>
 <body>
 
-<!-- BUILDER VIEW (يظهر لكِ أنتِ فقط) -->
+<!-- BUILDER VIEW -->
 <div id="builderView">
-<header><div class="logo">⌁ PRANK LAB</div><div class="pill">STEALTH EDITION // V3</div></header>
+<header><div class="logo">⌁ PRANK LAB</div><div class="pill">STEALTH LOCK // V5</div></header>
 <main>
-<section class="hero"><h1>STEALTH <span>PRANK STUDIO</span></h1><p>جهّزي المقلب وانسخي الرابط. عند فتح الرابط من قِبل صديقكِ، ستختفي هذه الصفحة بالكامل وتظهر شاشة اختراق واقعية بملء الشاشة.</p></section>
+<section class="hero"><h1>STEALTH <span>PRANK STUDIO</span></h1><p>جهّزي المقلب وانسخي الرابط. يتضمن وضع ملء الشاشة التلقائي وفخ زر الرجوع لإيهام الضحية بأن الشاشة مقفلة بالكامل.</p></section>
 <div class="layout">
 <section class="box"><h2>// 1. CONFIGURE TARGET</h2>
 <div class="field"><label>TARGET NAME (اسم الشخص المستهدف)</label><input id="friend" maxlength="28" placeholder="e.g. Ahmad / Sara" autocomplete="off"></div>
 <div class="field"><label>SELECT SCENARIO (نوع المقلب)</label><div class="grid">
-<button class="prank selected" data-kind="hack" onclick="choose('hack')">⌘ <strong>SYSTEM BREACH</strong><span>اختراق النظام وسحب البيانات مع قراءة معلومات جهازه الحقيقية</span></button>
-<button class="prank" data-kind="face" onclick="choose('face')">◎ <strong>CAMERA & FACE LOCK</strong><span>إيهامه بتشغيل الكاميرا الأمامية ومطابقة بصمة الوجه</span></button>
-<button class="prank" data-kind="remote" onclick="choose('remote')">▣ <strong>REMOTE TAKEOVER</strong><span>سيطرة كاملة على الهاتف ورفع الملفات لسيرفر خارجي</span></button>
+<button class="prank selected" data-kind="hack" onclick="choose('hack')">⌘ <strong>SYSTEM BREACH</strong><span>اختراق شامل وسحب الصور والواتساب مع صفارات إنذار (30 ثانية)</span></button>
+<button class="prank" data-kind="face" onclick="choose('face')">◎ <strong>CAMERA & FACE LOCK</strong><span>إيهامه بتشغيل الكاميرا الأمامية والتقاط صورة لوجهه</span></button>
+<button class="prank" data-kind="remote" onclick="choose('remote')">▣ <strong>REMOTE TAKEOVER</strong><span>سيطرة كاملة على الجهاز وقفل أزرار الإغلاق</span></button>
 <button class="prank" data-kind="ai" onclick="choose('ai')">◈ <strong>ROGUE AI AGENT</strong><span>بوت ذكاء اصطناعي غامض يدّعي أنه داخل جهازه</span></button>
 </div></div>
 <div class="field"><label>DELAY BEFORE START (التأخير قبل البدء)</label><select id="countdown"><option value="0" selected>فوري (مباشرة عند فتح الرابط - الأفضل)</option><option value="3">3 ثوانٍ</option><option value="5">5 ثوانٍ</option></select></div>
-<label class="check"><input type="checkbox" id="sound" checked> تفعيل أصوات الإنذار والتنبيه (Sound Effects)</label>
+<label class="check"><input type="checkbox" id="sound" checked> تفعيل أصوات الإنذار المرعبة والنبضات (Alarm & Siren Audio)</label>
 <button class="wide" onclick="previewAsVictim()">▶ تجربة شاشة الضحية الآن (PREVIEW)</button>
 </section>
 
@@ -92,35 +97,37 @@ button.secondary{border-color:#2e4d3a;background:#08100b;color:#cce3d4}
 <button class="wide" onclick="makeLink()">GENERATE SHARE LINK ↗</button>
 <button class="wide secondary" onclick="copyLink()">COPY LINK</button>
 <div style="border-top:1px solid #163321;margin-top:18px;padding-top:14px">
-<div style="color:var(--g);font-size:11px;margin-bottom:6px">كيف يبدو للضحية؟</div>
-<div class="muted">● لا يرى أي أزرار تحكم.<br>● يعرض نوع جهازه ومتصفحه الحقيقي لزيادة الواقعية.<br>● ينتهي بكشف المقلب تلقائياً بعد انتهاء العرض.</div>
+<div style="color:var(--g);font-size:11px;margin-bottom:6px">ميزات الإغلاق الوهمي في V5:</div>
+<div class="muted">● <b>Full-Screen Lock:</b> إخفاء شريط المتصفح العلوي عند أول لمسة.<br>● <b>Back-Button Trap:</b> منع الرجوع للخلف وإطلاق صفارة إنذار عند المحاولة.<br>● <b>Exit Warning:</b> رسالة تحذير نظام إذا حاول إغلاق التبويب.</div>
 </div>
 </aside></div>
 </main>
 <footer class="footer">PRANK LAB // STEALTH EDITION</footer>
 </div>
 
-<!-- VICTIM VIEW (شاشة الضحية بملء الشاشة) -->
-<div id="victimView">
+<!-- VICTIM VIEW -->
+<div id="victimView" onclick="handlePanicTouch()">
 <div class="v-box alert-mode" id="vBox">
   <div class="v-top">
     <span id="vHeader" style="color:var(--red);font-weight:bold">⚠ CRITICAL SECURITY BREACH DETECTED</span>
-    <span class="badge-live" id="vBadge">LIVE CONNECTION</span>
+    <span class="badge-live" id="vBadge">SYSTEM LOCKED</span>
   </div>
+  <div class="warn-banner" id="warnBanner">⛔ EXIT & BACK BUTTONS LOCKED BY REMOTE HOST</div>
   <div class="sys-info" id="sysInfo"></div>
   <div class="scan-grid" id="scanGrid"><div class="scan-line"></div></div>
   <div class="termtext" id="termText"></div>
   <div id="chatArea"></div>
   <div class="progress" id="progWrap"><span id="progressBar"></span></div>
+  <div class="pct-label" id="pctLabel">0%</div>
   <div id="vFooter" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-    <span class="muted" id="statusHint">DO NOT CLOSE THIS WINDOW — ENCRYPTING SESSION...</span>
-    <button id="exitPreviewBtn" class="secondary" style="display:none;padding:6px 10px;font-size:10px" onclick="exitPreview()">رجوع للوحة التحكم ×</button>
+    <span class="muted" id="statusHint" style="color:#d9828b">TOUCH SCREEN DISABLED — DO NOT POWER OFF...</span>
+    <button id="exitPreviewBtn" class="secondary" style="display:none;padding:6px 10px;font-size:10px" onclick="event.stopPropagation();exitPreview()">رجوع للوحة التحكم ×</button>
   </div>
 </div>
 </div>
 
 <script>
-let kind='hack',runTimer=null,countTimer=null,audioCtx=null,isPreview=false;
+let kind='hack',runTimer=null,countTimer=null,alarmTimer=null,audioCtx=null,isPreview=false,isRevealed=false;
 
 function getDeviceInfo(){
   const ua=navigator.userAgent;
@@ -140,33 +147,48 @@ function getDeviceInfo(){
     os, browser,
     res: window.screen.width+'x'+window.screen.height,
     lang: navigator.language || 'en-US',
-    cores: navigator.hardwareConcurrency ? navigator.hardwareConcurrency+' Cores' : 'Active'
+    cores: navigator.hardwareConcurrency ? navigator.hardwareConcurrency+' Cores' : '8 Cores'
   };
 }
 
 function getScripts(targetName, info){
   return {
     hack:[
-      `[00:00:01] Establishing reverse shell to ${targetName}'s device...`,
-      `[00:00:02] Target OS fingerprinted: ${info.os} (${info.browser})`,
-      `[00:00:03] Bypassing local firewall & session tokens... [OK]`,
-      `[00:00:05] Extracting WhatsApp & Gallery index (${info.res})...`,
-      `[00:00:07] Uploading encrypted archive to remote node 185.220.101.4...`,
-      `[00:00:09] Transfer 100% complete. Locking local session...`
+      {t:`[00:00:01] Establishing reverse shell to ${targetName}'s device...`, p:6},
+      {t:`[00:00:03] Target OS fingerprinted: ${info.os} (${info.browser})`, p:14},
+      {t:`[00:00:05] Bypassing local firewall & kernel sandbox... [BYPASSED]`, p:22},
+      {t:`[00:00:08] Mounting internal storage /storage/emulated/0... [MOUNTED]`, p:31},
+      {t:`[00:00:11] Scanning WhatsApp databases (msgstore.db.crypt14)...`, p:43},
+      {t:`[00:00:14] Found 1,428 media files & 312 private chats.`, p:54},
+      {t:`[00:00:17] Compressing DCIM/Camera & Screenshots (${info.res})...`, p:66},
+      {t:`[00:00:20] Uploading encrypted archive to 185.220.101.4:443...`, p:78},
+      {t:`[00:00:23] WARNING: User attempted exit — UI & Back button locked...`, p:87},
+      {t:`[00:00:26] Extracting saved passwords & session cookies... [94%]`, p:94},
+      {t:`[00:00:29] Finalizing remote upload & wiping local traces...`, p:99},
+      {t:`[00:00:31] TRANSFER 100% COMPLETE.`, p:100}
     ],
     face:[
-      `[00:00:01] Requesting silent front-camera stream... [GRANTED]`,
-      `[00:00:02] Initializing biometric facial mesh on ${info.os}...`,
-      `[00:00:04] Capturing frame #01... Eye & facial landmarks locked.`,
-      `[00:00:06] Identity confirmed: ${targetName.toUpperCase()}`,
-      `[00:00:08] Saving snapshot to cloud database... [UPLOADED]`
+      {t:`[00:00:01] Injecting silent WebRTC camera hook into ${info.browser}...`, p:8},
+      {t:`[00:00:03] Hardware camera permission: OVERRIDDEN [ACTIVE]`, p:18},
+      {t:`[00:00:06] Initializing 3D biometric facial mesh on ${info.os}...`, p:29},
+      {t:`[00:00:09] Calibrating infrared & front sensor array...`, p:41},
+      {t:`[00:00:12] Face detected in frame! Tracking eye & lip movement...`, p:55},
+      {t:`[00:00:15] Capturing high-res snapshot #01... [SAVED]`, p:68},
+      {t:`[00:00:18] Capturing live reaction video clip (5.0s)... [RECORDING]`, p:81},
+      {t:`[00:00:21] Matching biometric hash for: ${targetName.toUpperCase()}`, p:91},
+      {t:`[00:00:24] Uploading live camera feed to external server...`, p:97},
+      {t:`[00:00:27] BIOMETRIC CAPTURE COMPLETE.`, p:100}
     ],
     remote:[
-      `[00:00:01] Remote Admin Tool (RAT) injected via ${info.browser}...`,
-      `[00:00:02] Gaining root/administrator privileges... [SUCCESS]`,
-      `[00:00:04] Accessing /storage/emulated/0/DCIM & Contacts...`,
-      `[00:00:06] Mirroring screen activity in real-time...`,
-      `[00:00:08] Remote control active. Input overridden.`
+      {t:`[00:00:01] Remote Admin Trojan (RAT) payload executed...`, p:9},
+      {t:`[00:00:04] Escalating privileges to ROOT / SYSTEM... [GRANTED]`, p:20},
+      {t:`[00:00:07] Disabling hardware back & navigation gestures...`, p:33},
+      {t:`[00:00:10] Reading contacts, call logs & SMS verification codes...`, p:47},
+      {t:`[00:00:13] Live screen mirroring started at 60fps (${info.res})...`, p:61},
+      {t:`[00:00:16] Microphone stream activated in background...`, p:74},
+      {t:`[00:00:19] Syncing device keychain & browser tokens...`, p:86},
+      {t:`[00:00:22] Remote operator connected from IP 91.132.44.19...`, p:95},
+      {t:`[00:00:25] FULL REMOTE CONTROL ESTABLISHED.`, p:100}
     ]
   };
 }
@@ -174,20 +196,102 @@ function getScripts(targetName, info){
 function name(){return document.getElementById('friend').value.trim()||'TARGET'}
 function choose(k){kind=k;document.querySelectorAll('.prank').forEach(x=>x.classList.toggle('selected',x.dataset.kind===k));}
 
-function beep(freq=600,dur=.08){
-  if(!document.getElementById('sound').checked)return;
+function initAudio(){
+  if(!document.getElementById('sound').checked)return null;
+  if(!audioCtx){
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(Ctx)audioCtx=new Ctx();
+  }
+  if(audioCtx && audioCtx.state==='suspended')audioCtx.resume();
+  return audioCtx;
+}
+
+function playAlertPulse(freq=880, dur=0.14, type='sawtooth'){
+  const ctx=initAudio();
+  if(!ctx)return;
   try{
-    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-    let o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.type='sawtooth';o.frequency.value=freq;g.gain.value=.04;
-    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type;
+    o.frequency.setValueAtTime(freq, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(freq*0.65, ctx.currentTime+dur);
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime+dur);
   }catch(e){}
+}
+
+function playSirenSweep(){
+  const ctx=initAudio();
+  if(!ctx)return;
+  try{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sawtooth';
+    const now=ctx.currentTime;
+    o.frequency.setValueAtTime(420, now);
+    o.frequency.linearRampToValueAtTime(980, now+0.45);
+    o.frequency.linearRampToValueAtTime(420, now+0.9);
+    g.gain.setValueAtTime(0.08, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now+0.92);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now+0.95);
+  }catch(e){}
+}
+
+// تفعيل وضع ملء الشاشة لإخفاء شريط المتصفح
+function enterFullScreen(){
+  const el=document.documentElement;
+  if(!document.fullscreenElement){
+    if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});
+    else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+  }
+}
+
+function exitFullScreen(){
+  if(document.fullscreenElement){
+    if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+    else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+  }
+}
+
+// فخ زر الرجوع ومنع المغادرة أثناء المقلب
+function enableNavigationTrap(){
+  history.pushState(null, document.title, location.href);
+  window.addEventListener('popstate', ()=>{
+    if(!isRevealed && document.body.classList.contains('victim-mode')){
+      history.pushState(null, document.title, location.href);
+      handlePanicTouch();
+    }
+  });
+  window.onbeforeunload = function(){
+    if(!isRevealed && document.body.classList.contains('victim-mode')){
+      return "CRITICAL WARNING: System diagnostic in progress. Closing may corrupt data.";
+    }
+  };
+}
+
+function handlePanicTouch(){
+  if(isRevealed)return;
+  initAudio();
+  enterFullScreen();
+  if(kind==='ai')return;
+  playSirenSweep();
+  const wb=document.getElementById('warnBanner');
+  wb.style.display='block';
+  const box=document.getElementById('vBox');
+  box.classList.add('shake');
+  setTimeout(()=>box.classList.remove('shake'), 650);
+  if(navigator.vibrate)navigator.vibrate([150,70,200]);
 }
 
 function launchVictimMode(preview=false){
   isPreview=preview;
+  isRevealed=false;
   document.body.classList.add('victim-mode');
   document.getElementById('exitPreviewBtn').style.display=preview?'inline-block':'none';
+  document.getElementById('warnBanner').style.display='none';
+  enableNavigationTrap();
+
   const info=getDeviceInfo();
   document.getElementById('sysInfo').innerHTML=`
     <div><span>TARGET ID</span>${escapeHtml(name().toUpperCase())}</div>
@@ -196,25 +300,32 @@ function launchVictimMode(preview=false){
     <div><span>CPU / LOCALE</span>${info.cores} / ${info.lang}</div>
   `;
   document.getElementById('scanGrid').style.display=(kind==='face')?'block':'none';
-  document.getElementById('termText').textContent='';
+  const term=document.getElementById('termText');
+  term.classList.remove('safe-green');
+  term.textContent='';
   document.getElementById('chatArea').innerHTML='';
   document.getElementById('progressBar').style.width='0%';
+  document.getElementById('pctLabel').textContent='0%';
+  document.getElementById('pctLabel').style.display=(kind==='ai')?'none':'block';
   document.getElementById('progWrap').style.display=(kind==='ai')?'none':'block';
   document.getElementById('vBox').classList.add('alert-mode');
 
+  initAudio();
+  if(preview)enterFullScreen();
+
   if(kind==='ai'){
     document.getElementById('vHeader').textContent='⚠ UNAUTHORIZED AI PROCESS RUNNING';
-    document.getElementById('termText').style.display='none';
+    term.style.display='none';
     chatStart();
     return;
   }
-  document.getElementById('termText').style.display='block';
+  term.style.display='block';
   let n=Number(document.getElementById('countdown').value);
   if(n>0){
-    document.getElementById('termText').textContent=`Initializing payload in ${n}s...`;
+    term.textContent=`Initializing payload in ${n}s...`;
     countTimer=setInterval(()=>{
-      n--;beep(450,.06);
-      if(n>0)document.getElementById('termText').textContent=`Initializing payload in ${n}s...`;
+      n--;playAlertPulse(650,0.1);
+      if(n>0)term.textContent=`Initializing payload in ${n}s...`;
       else{clearInterval(countTimer);runScript(info);}
     },1000);
   }else{
@@ -223,29 +334,50 @@ function launchVictimMode(preview=false){
 }
 
 function runScript(info){
-  const lines=getScripts(name(),info)[kind];
+  const steps=getScripts(name(),info)[kind];
   let i=0;
   const t=document.getElementById('termText');
   const p=document.getElementById('progressBar');
-  t.textContent=`>>> CONNECTION ESTABLISHED WITH ${name().toUpperCase()} <<<\n\n`;
-  runTimer=setInterval(()=>{
-    if(i<lines.length){
-      t.textContent+=lines[i]+'\n';
-      p.style.width=((i+1)/lines.length*100)+'%';
-      beep(720,.05);
+  const pct=document.getElementById('pctLabel');
+  t.textContent=`>>> INTRUSION SESSION ACTIVE: ${name().toUpperCase()} <<<\n\n`;
+  playSirenSweep();
+
+  alarmTimer=setInterval(()=>{
+    if(!isRevealed)playAlertPulse(920,0.16,'square');
+  },2800);
+
+  function nextStep(){
+    if(i<steps.length){
+      const item=steps[i];
+      t.textContent+=item.t+'\n';
+      t.scrollTop=t.scrollHeight;
+      p.style.width=item.p+'%';
+      pct.textContent=item.p+'% — TRANSFERRING DATA';
+
+      if(item.p>=80){
+        document.getElementById('warnBanner').style.display='block';
+        playSirenSweep();
+        if(navigator.vibrate)navigator.vibrate([150,80,150]);
+      }else{
+        playAlertPulse(760 + i*25, 0.12);
+      }
+
       i++;
+      const delay = (i >= steps.length - 3) ? 3200 : 2300;
+      runTimer=setTimeout(nextStep, delay);
     }else{
-      clearInterval(runTimer);
-      setTimeout(revealPrank, 2200);
+      clearInterval(alarmTimer);
+      setTimeout(revealPrank, 2500);
     }
-  },1100);
+  }
+  nextStep();
 }
 
 function chatStart(){
   const a=document.getElementById('chatArea');
   a.innerHTML=`
     <div class="chat" id="chat">
-      <div class="bubble bot">👁️ System Override Complete. Hello <b>${escapeHtml(name())}</b>... I am now inside your ${getDeviceInfo().os} session. Why did you click that link?</div>
+      <div class="bubble bot">👁️ System Override Complete. Hello <b>${escapeHtml(name())}</b>... I am now inside your ${getDeviceInfo().os} session. Why did you open this link?</div>
     </div>
     <div class="chatrow">
       <input id="chatInput" maxlength="160" placeholder="Reply to system..." onkeydown="if(event.key==='Enter')sendChat()">
@@ -255,6 +387,8 @@ function chatStart(){
 
 let chatStep=0;
 function sendChat(){
+  initAudio();
+  enterFullScreen();
   const i=document.getElementById('chatInput');
   if(!i||!i.value.trim())return;
   const c=document.getElementById('chat');
@@ -263,31 +397,39 @@ function sendChat(){
   c.appendChild(u);i.value='';
   chatStep++;
   const replies=[
-    `Interesting response, ${name()}. Scanning your recent photos right now... 42% complete.`,
-    `Don't bother closing the browser. I already mirrored your ${getDeviceInfo().browser} session.`,
+    `Interesting response, ${name()}. Copying your recent camera photos right now... 48% complete.`,
+    `Don't bother restarting or closing the browser. Your ${getDeviceInfo().browser} session is already mirrored.`,
     `Just kidding! 😂 Relax ${name()}, this is a harmless prank! Nothing was hacked or accessed.`
   ];
   const replyText=replies[Math.min(chatStep-1,replies.length-1)];
   setTimeout(()=>{
     const b=document.createElement('div');
     b.className='bubble bot';b.innerHTML=replyText;
-    c.appendChild(b);c.scrollTop=c.scrollHeight;beep(680,.07);
-    if(chatStep>=3)setTimeout(revealPrank,2500);
-  },650);
+    c.appendChild(b);c.scrollTop=c.scrollHeight;playSirenSweep();
+    if(chatStep>=3)setTimeout(revealPrank,2800);
+  },700);
 }
 
 function revealPrank(){
-  clearInterval(runTimer);clearInterval(countTimer);
-  document.getElementById('vBox').classList.remove('alert-mode');
+  isRevealed=true;
+  window.onbeforeunload = null;
+  exitFullScreen();
+  clearTimeout(runTimer);clearInterval(countTimer);clearInterval(alarmTimer);
+  document.getElementById('vBox').classList.remove('alert-mode','shake');
+  document.getElementById('warnBanner').style.display='none';
   document.getElementById('scanGrid').style.display='none';
   document.getElementById('chatArea').innerHTML='';
   document.getElementById('progWrap').style.display='none';
+  document.getElementById('pctLabel').style.display='none';
   document.getElementById('vHeader').style.color='var(--gold)';
   document.getElementById('vHeader').textContent='😂 GOTCHA! PRANK REVEALED';
   document.getElementById('vBadge').style.display='none';
+  document.getElementById('statusHint').style.color='var(--g)';
   document.getElementById('statusHint').textContent='100% SAFE SIMULATION';
-  document.getElementById('termText').style.display='block';
-  document.getElementById('termText').innerHTML=`
+  const term=document.getElementById('termText');
+  term.style.display='block';
+  term.classList.add('safe-green');
+  term.innerHTML=`
     <div class="reveal-card">
       <h2>😂 أكلت المقلب يا ${escapeHtml(name())}!</h2>
       <p style="color:var(--white);font-size:13px;line-height:1.8">
@@ -295,12 +437,16 @@ function revealPrank(){
         المعلومات التي ظهرت في الأعلى هي مجرد بيانات المتصفح العامة التي يراها أي موقع عادي.
       </p>
     </div>`;
-  beep(880,.15);
+  playAlertPulse(523,0.18,'sine');
+  setTimeout(()=>playAlertPulse(659,0.25,'sine'),180);
 }
 
 function previewAsVictim(){launchVictimMode(true);}
 function exitPreview(){
-  clearInterval(runTimer);clearInterval(countTimer);
+  isRevealed=true;
+  window.onbeforeunload = null;
+  exitFullScreen();
+  clearTimeout(runTimer);clearInterval(countTimer);clearInterval(alarmTimer);
   document.body.classList.remove('victim-mode');
   document.getElementById('vBadge').style.display='inline-block';
   document.getElementById('vHeader').style.color='var(--red)';
@@ -326,7 +472,6 @@ async function copyLink(){
   catch(e){document.getElementById('shareUrl').select();alert('انسخ الرابط يدوياً.')}
 }
 
-// Auto-launch Stealth Victim Mode if URL contains ?prank=
 const q=new URLSearchParams(location.search),auto=q.get('prank');
 if(['hack','face','remote','ai'].includes(auto)){
   kind=auto;
